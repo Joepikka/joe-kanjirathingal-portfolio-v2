@@ -117,7 +117,7 @@ else:
         ("NYC TLC Service Request Backlog", f"{PORTFOLIO}/projects/nyc-tlc-backlog.html", "Case study",
          "Power BI, DAX, Power Query, SQL, Python, DuckDB, Excel",
          ["Processed 4.34M NYC 311 records and reconciled 90 days of TLC backlog metrics against source records.",
-          "Built a Power BI report tracking 9,685 open requests at quarter-end and an Excel worklist for the 20 oldest open taxi complaints."]),
+          "Built a Power BI report showing 9,685 open requests in the cohort at quarter-end and an Excel worklist for the 20 oldest open taxi complaints."]),
         retail,
         kerala,
         ("Ads Lab - Campaign Performance and A/B Test Analysis", None, None,

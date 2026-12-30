@@ -4,7 +4,7 @@ window.portfolioProjects = [
     "id": "nyc-tlc-backlog",
     "shortTitle": "NYC TLC Backlog",
     "featuredSummary": "I reconciled 90 days of backlog metrics and built a Power BI report and Excel review list.",
-    "resultSummary": "9,685 TLC requests remained open on March 31, 2025. Taxi Complaint added 412 open cases during the quarter, the largest increase of any category. The review list identifies the 20 oldest open Taxi Complaint records.",
+    "resultSummary": "9,685 requests in the TLC cohort remained open on March 31, 2025. Taxi Complaint added 412 open cases during the quarter, the largest increase of any category. The review list identifies the 20 oldest open Taxi Complaint records in the cohort.",
     "title": "NYC TLC Backlog",
     "category": "analysis",
     "discipline": "Business Intelligence & Operations Analytics",
@@ -31,7 +31,7 @@ window.portfolioProjects = [
     "caseStudy": [
       {
         "heading": "The problem",
-        "text": "How did the TLC backlog change during Q1 2025, and which old requests should a supervisor review first? The report includes requests carried into the quarter from 2024."
+        "text": "How did the TLC backlog change during Q1 2025, and which old requests should a supervisor review first? The cohort includes requests created from January 1, 2024 through March 31, 2025, including requests carried into the quarter from 2024."
       },
       {
         "heading": "Project work",
@@ -43,7 +43,7 @@ window.portfolioProjects = [
       },
       {
         "heading": "Results and limits",
-        "text": "The overall backlog rose from 9,335 to 9,685 during the quarter. Taxi Complaint gained 412 open cases, while For Hire Vehicle Complaint fell by 389. These are recorded request statuses from a public snapshot, and the worklist is intended for case review."
+        "text": "The cohort backlog rose from 9,335 to 9,685 during the quarter. Taxi Complaint gained 412 open cases, while For Hire Vehicle Complaint fell by 389. These are recorded request statuses from a public snapshot, and the worklist is intended for case review."
       }
     ],
     "flow": ["NYC 311 records", "Validate TLC cohort", "Track queue health", "Review oldest cases"]

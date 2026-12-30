@@ -62,7 +62,8 @@ test('public results and evidence are available before JavaScript',()=>{
       assert.match(html.slice(outcome,html.indexOf('class="project-detail-media"')), /4 of 5[\s\S]*16 days[\s\S]*Power BI report as PDF/);
     }
     if(project.id==='nyc-tlc-backlog'){
-      assert.match(html.slice(outcome,html.indexOf('class="project-detail-media"')), /9,685[\s\S]*20 oldest[\s\S]*nyc-tlc-backlog\.vercel\.app[\s\S]*report\/validation\.json/);
+      assert.match(html.slice(outcome,html.indexOf('class="project-detail-media"')), /9,685 requests in the TLC cohort[\s\S]*20 oldest[\s\S]*nyc-tlc-backlog\.vercel\.app[\s\S]*report\/validation\.json/);
+      assert.match(html,/created from January 1, 2024 through March 31, 2025/);
     }
   }
 });
