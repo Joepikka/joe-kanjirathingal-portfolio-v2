@@ -48,8 +48,10 @@ test('built pages reference existing local assets and preserve legacy project en
 test('homepage offers the résumé and direct featured case study together',()=>{
   const home=fs.readFileSync(path.join(root,'dist/index.html'),'utf8');
   const actions=home.match(/class="hero-actions">([\s\S]*?)<\/div>/)?.[1]||'';
-  assert.match(actions,/href="projects\/kerala-veg-prices.html"/);
+  assert.equal(projects[0].id,'nyc-tlc-backlog');
+  assert.match(actions,/href="projects\/nyc-tlc-backlog.html"/);
   assert.match(actions,/href="assets\/joe-kanjirathingal-resume.pdf" download/);
+  assert.match(home,/Data Analytics &amp; Business Intelligence/);
 });
 test('public results and evidence are available before JavaScript',()=>{
   for(const project of projects){
@@ -58,6 +60,9 @@ test('public results and evidence are available before JavaScript',()=>{
     assert.ok(outcome>0&&outcome<html.indexOf('class="project-detail-media"'),`${project.title} needs its result before the screenshot`);
     if(project.id==='kerala-veg-prices'){
       assert.match(html.slice(outcome,html.indexOf('class="project-detail-media"')), /4 of 5[\s\S]*16 days[\s\S]*Power BI report as PDF/);
+    }
+    if(project.id==='nyc-tlc-backlog'){
+      assert.match(html.slice(outcome,html.indexOf('class="project-detail-media"')), /9,685[\s\S]*20 oldest[\s\S]*nyc-tlc-backlog\.vercel\.app[\s\S]*report\/validation\.json/);
     }
   }
 });

@@ -41,20 +41,20 @@ def link(url, text):
     return f'<a href="{url}"><u>{text}</u></a>'
 
 
-V1 = "https://joe-kanjirathingal-portfolio.vercel.app"  # the public portfolio; V2 is staging
+PORTFOLIO = "https://joe-kanjirathingal-portfolio-v2.vercel.app"
 
 # ---------------- CONTENT ----------------
 HEADER = [
-    "Data Analyst | Power BI, SQL, Python | Machine Learning",
+    "Data Analytics &amp; Business Intelligence | Power BI, SQL, Python, Excel",
     f"Thrissur, Kerala, India | +91 8075915694 | {link('mailto:joepikka5@gmail.com', 'joepikka5@gmail.com')} | "
     f"{link('https://github.com/Joepikka', 'github.com/Joepikka')}",
     f"{link('https://www.linkedin.com/in/joe-kanjirathingal-8b71a6360/', 'linkedin.com/in/joe-kanjirathingal-8b71a6360')} | "
-    f"{link(V1, 'joe-kanjirathingal-portfolio.vercel.app')}",
+    f"{link(PORTFOLIO, 'Portfolio')}",
 ]
 SUMMARY = (
-    "B.Tech Artificial Intelligence student (graduating March 2027) seeking data analyst, data science and machine "
-    "learning internships. Built Power BI dashboards (DAX, Power Query, star-schema data models), Excel reports and SQL "
-    "warehouses with tested ETL pipelines; found Kerala paid 1.9-3.3x the all-India vegetable price across 26.5M records."
+    "Final-year B.Tech Artificial Intelligence student (expected March 2027) seeking data analyst and BI internships "
+    "or entry-level roles. Built Power BI dashboards, Excel worklists and tested SQL data models. Validated 90 days "
+    "of NYC 311 backlog metrics and found a purchase-tracking outage in an e-commerce dataset."
 )
 ML_HEADLINE = "Machine Learning | Python, PyTorch, NLP | Data Analysis"
 ML_SUMMARY = (
@@ -88,7 +88,7 @@ PROJECTS = [
       "gap detection and excluded the affected days from conversion analysis.",
       "Wrote SQL marts (window functions, cohorts, Pareto) and a business memo: 42% of buyers drive 79% of revenue; "
       "forecast beat a seasonal-naive baseline on normal days (5.6% vs 5.9% MAPE) but missed Black Friday by 24%."]),
-    ("QuoteCheck - Supplier Quotation Review and Product Matching", f"{V1}/project.html?id=quotecheck", "Project",
+    ("QuoteCheck - Supplier Quotation Review and Product Matching", f"{PORTFOLIO}/projects/quotecheck.html", "Project",
      "Oct 2026 - Present | Python, PyTorch, FastAPI, React, PostgreSQL, ONNX, Vercel",
      ["Built a quotation-review app with PDF/XLSX extraction, source-linked corrections, exact pricing and exports.",
       "Fine-tuned MiniLM on 19,835 product pairs; achieved 74.3% validation average precision and 64.7% F1 on a "
@@ -106,10 +106,25 @@ TRAINING = ("Python Full-Stack Development | SMEClabs, Kochi | Jun 2026 - Dec 20
 # -----------------------------------------
 
 
-if ML:  # same facts, ML projects first
+kerala, retail, quotecheck, intentdesk = PROJECTS
+
+if ML:
     HEADER[0], SUMMARY = ML_HEADLINE, ML_SUMMARY
-    PROJECTS = [PROJECTS[i] for i in (2, 3, 0, 1)]
+    PROJECTS = [quotecheck, intentdesk, kerala, retail]
     SKILLS = [SKILLS[i] for i in (3, 1, 2, 0, 4)]
+else:
+    PROJECTS = [
+        ("NYC TLC Service Request Backlog", f"{PORTFOLIO}/projects/nyc-tlc-backlog.html", "Case study",
+         "Power BI, DAX, Power Query, SQL, Python, DuckDB, Excel",
+         ["Processed 4.34M NYC 311 records and reconciled 90 days of TLC backlog metrics against source records.",
+          "Built a Power BI report tracking 9,685 open requests at quarter-end and an Excel worklist for the 20 oldest open taxi complaints."]),
+        retail,
+        kerala,
+        ("Ads Lab - Campaign Performance and A/B Test Analysis", None, None,
+         "Python, SQL, DuckDB, Power BI",
+         ["Analyzed 14.0M public experiment records and estimated 1.15 additional conversions per 1,000 users assigned to ad targeting.",
+          "Built a dashboard for campaign CSV imports, CPA comparisons, order reconciliation and break-even spend."]),
+    ]
 
 
 def story():
@@ -121,9 +136,9 @@ def story():
     s += [Paragraph(f"<b>{label}:</b> {text}", body) for label, text in SKILLS]
     s += [Paragraph("SELECTED PROJECTS", section)]
     for heading, url, label, when, bullets in PROJECTS:
-        s.append(Paragraph(f"{heading} | {link(url, label)}", title))
+        s.append(Paragraph(f"{heading} | {link(url, label)}" if url else heading, title))
         s.append(Paragraph(when, meta))
-        s += [Paragraph(b, bullet, bulletText="•") for b in bullets]
+        s += [Paragraph(b, bullet, bulletText="-") for b in bullets]
     s += [Paragraph("TRAINING", section), Paragraph(f"<b>{TRAINING[0]}</b>", body), Paragraph(TRAINING[1], body)]
     return s
 

@@ -23,7 +23,7 @@ Open `http://127.0.0.1:4173/`. Run `npm test` after building. No API keys are re
 - Light/dark/system themes, project search (Ctrl/Cmd+K), and copy-email/code buttons.
 - `journal.html`: three source-grounded study notes, including the ongoing six-month Python training.
 - `lab.html`: a selectable/scroll-linked ML workflow, illustrative network, synthetic text-vector explorer, and rotatable device containing a genuine screenshot.
-- `projects/<id>.html`: ten complete static case studies, each with unique Open Graph metadata and a 1200×630 sharing PNG. Legacy query-string URLs still work.
+- `projects/<id>.html`: eleven complete static case studies, each with unique Open Graph metadata and a 1200×630 sharing PNG. Legacy query-string URLs still work.
 - Mobile first loads static alternatives; 3D is requested explicitly. Rendering pauses offscreen and respects reduced motion. Exit controls restore ordinary scrolling and dispose WebGL resources.
 
 ## Editing and deployment

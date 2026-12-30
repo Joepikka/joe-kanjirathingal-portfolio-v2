@@ -1,5 +1,53 @@
-// Canonical project families, reviewed against GitHub on 28 October 2026.
+// Canonical project families with evidence from their source repositories.
 window.portfolioProjects = [
+  {
+    "id": "nyc-tlc-backlog",
+    "shortTitle": "NYC TLC Backlog",
+    "featuredSummary": "I reconciled 90 days of backlog metrics and built a Power BI report and Excel review list.",
+    "resultSummary": "9,685 TLC requests remained open on March 31, 2025. Taxi Complaint added 412 open cases during the quarter, the largest increase of any category. The review list identifies the 20 oldest open Taxi Complaint records.",
+    "title": "NYC TLC Backlog",
+    "category": "analysis",
+    "discipline": "Business Intelligence & Operations Analytics",
+    "year": "2026",
+    "image": "assets/nyc-tlc-queue-health.png",
+    "mediaWidth": 2330,
+    "mediaHeight": 1512,
+    "imageAlt": "Power BI queue health report showing 9,685 open requests at the end of Q1 and the 412-case increase in Taxi Complaint",
+    "imageKind": "screenshot",
+    "imageCaption": "Queue health page from the Power BI Desktop report, using public NYC 311 data.",
+    "color": "#e1ece8",
+    "status": "Public data case study",
+    "technologies": ["Power BI", "SQL", "Python", "Excel", "DAX", "Power Query", "DuckDB"],
+    "summary": "A Power BI dashboard, Excel worklist, and interactive web report for reviewing the Q1 2025 Taxi and Limousine Commission service request backlog.",
+    "features": [
+      "Processed 4.34 million NYC 311 requests to derive a 17,341-record TLC cohort",
+      "Reconciled daily arrivals, closures, open cases, and aging across all 90 days and 58 problem-by-borough combinations",
+      "Built a Power BI queue report and an Excel review list with editable action and follow-up fields"
+    ],
+    "note": "Student project using public NYC 311 data. Recorded closure may reflect agency action before the issue is resolved. A missing closure timestamp can overstate the open backlog.",
+    "source": "https://github.com/Joepikka/nyc-tlc-backlog",
+    "demo": "https://nyc-tlc-backlog.vercel.app/",
+    "evidence": "https://github.com/Joepikka/nyc-tlc-backlog/blob/main/report/validation.json",
+    "caseStudy": [
+      {
+        "heading": "The problem",
+        "text": "How did the TLC backlog change during Q1 2025, and which old requests should a supervisor review first? The report includes requests carried into the quarter from 2024."
+      },
+      {
+        "heading": "Project work",
+        "text": "I processed 4.34 million citywide NYC 311 records and derived a TLC cohort of 17,341 requests. All eight fields matched an independent filtered API pull for every request in the cohort."
+      },
+      {
+        "heading": "Architecture",
+        "text": "DuckDB SQL calculates arrivals, closures, end-of-day backlog, and aging. A Python check validates daily totals and the March 31 worklist against the source. Power BI DAX and Excel agree on the 20 prioritized request IDs."
+      },
+      {
+        "heading": "Results and limits",
+        "text": "The overall backlog rose from 9,335 to 9,685 during the quarter. Taxi Complaint gained 412 open cases, while For Hire Vehicle Complaint fell by 389. These are recorded request statuses from a public snapshot, and the worklist is intended for case review."
+      }
+    ],
+    "flow": ["NYC 311 records", "Validate TLC cohort", "Track queue health", "Review oldest cases"]
+  },
   {
     "id": "kerala-veg-prices",
     "featuredSummary": "I cleaned 26.5M wholesale records and tested an early warning model for price spikes.",

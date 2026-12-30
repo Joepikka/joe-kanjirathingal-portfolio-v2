@@ -12,6 +12,7 @@ Desk prompt: preserve the same identity; a candid three-quarter portrait at an u
 
 ## Project imagery
 
+- `assets/nyc-tlc-queue-health.png`: original Power BI Queue health screenshot from https://github.com/Joepikka/nyc-tlc-backlog/blob/main/report/previews/queue-health.png.
 - `assets/intentdesk.jpg`: actual project screenshot from https://github.com/Joepikka/intentdesk/blob/main/docs/assets/pilot-assisted.jpg.
 - `assets/cooksmart.png`: live screenshot of https://cook-smart-omega.vercel.app/ captured on 18 October 2026. The underlying food photograph is attributed within the original site to Hugo Aitken / Unsplash.
 - `assets/dental.png`: live screenshot of https://dental-nine-eta.vercel.app/ captured on 18 October 2026.

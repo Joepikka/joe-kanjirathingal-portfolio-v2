@@ -47,7 +47,7 @@ for(const project of projects){
   await fs.writeFile(path.join(out,'projects',`${project.id}.html`),publicPage(html.replace(/href="#/g,`href="projects/${project.id}.html#`),`/projects/${project.id}.html`));
 }
 let home=await fs.readFile(path.join(out,'index.html'),'utf8');
-home=home.replaceAll('https://joe-kanjirathingal-portfolio.vercel.app/assets/joe-original.jpg',`${origin}/assets/social/quotecheck.png`);
+home=home.replaceAll('https://joe-kanjirathingal-portfolio.vercel.app/assets/joe-original.jpg',`${origin}/assets/social/${projects[0].id}.png`);
 home=home.replace(/<meta property="og:url" content="[^"]*">/,`<meta property="og:url" content="${origin}/">`);
 await fs.writeFile(path.join(out,'index.html'),publicPage(home,'/'));
 const workPath=path.join(out,'work.html');
